@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="NwhQgZsI6_oMMzk_lFeAVVcln1c-aWjh02uf5Ton_Bk" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eNasia | Everything You Need, All in One Place</title>
+<meta name="description" content="eNasia: online marketplace for Egypt and the GCC.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1f45;--gold:#c9a24b;--bg:#fff;--soft:#eef1f8;--ink:#0d1f45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Alexandria,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1150px,92%);margin-inline:auto}
+.bar{background:var(--gold);text-align:center;padding:6px;font-size:.85rem}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0}
+.logo{font-size:1.6rem;font-weight:800}.logo b{color:var(--gold)}
+#q{flex:1;min-width:160px;padding:9px 16px;border:0;border-radius:30px}
+select,.hbtn{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:7px 12px}
+select option{color:#000}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-bottom:10px;font-size:.9rem}
+.hero{background:var(--navy);color:#fff;overflow:hidden;padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1.15;font-weight:800;animation:up .9s both}
+.hero p{margin:18px 0 28px;font-weight:300;max-width:46ch;animation:up .9s .2s both}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:30px;padding:11px 26px;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+/* signature: scattered items gather into one place */
+.gather{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gather span{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(2rem,5vw,3.4rem);background:#ffffff14;border:1px solid #c9a24b66;border-radius:22px;animation:gather 1.4s cubic-bezier(.2,.9,.2,1) both}
+@keyframes gather{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+section{padding:52px 0 0}
+h2{font-size:1.6rem;margin-bottom:20px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.cats button{background:var(--soft);border:2px solid transparent;border-radius:16px;padding:16px 8px;color:var(--ink);font-size:.85rem}
+.cats i{display:block;font-size:1.9rem;font-style:normal}
+.cats button[aria-pressed=true]{border-color:var(--gold);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{border:1px solid #dde2ee;border-radius:18px;overflow:hidden;position:relative}
+.pic{height:170px;display:grid;place-items:center;font-size:4.5rem;background:var(--soft);transition:font-size .25s}
+.card:hover .pic{font-size:5.3rem}
+.info{padding:14px}
+.price{font-weight:800;margin:4px 0 10px}
+.wish{position:absolute;top:10px;inset-inline-end:10px;border:0;background:#fff;border-radius:50%;width:36px;height:36px;color:#c0392b;font-size:1.2rem}
+.promo{background:var(--navy);color:#fff;border-radius:24px;padding:34px;border-inline-start:8px solid var(--gold)}
+.news{display:flex;gap:10px;flex-wrap:wrap}.news input{flex:1;padding:10px 16px;border:1px solid #bbc;border-radius:30px}
+footer{background:var(--navy);color:#fff;margin-top:60px;padding:36px 0;font-size:.85rem}
+aside{position:fixed;inset-block:0;inset-inline-end:0;width:min(360px,100%);background:#fff;z-index:9;padding:20px;overflow:auto;box-shadow:0 0 40px #0006;animation:up .3s}
+aside[hidden]{display:none}
+.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee}
+.row button{border:1px solid #ccd;background:#fff;border-radius:8px;width:28px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar" data-t="bar"></div>
+<header><div class="wrap">
+  <div class="head">
+    <a class="logo" href="#">e<b>N</b>asia</a>
+    <input id="q" type="search">
+    <select id="country" aria-label="Country"></select>
+    <button class="hbtn" id="lang"></button>
+    <button class="hbtn" id="cartBtn">🛒 <span id="count">0</span></button>
+  </div>
+  <nav><a href="#cats" data-t="cats"></a><a href="#products" data-t="products"></a><a href="#offers" data-t="offers"></a><a href="#contact" data-t="contact"></a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div><h1 data-t="title"></h1><p data-t="sub"></p><a class="btn" href="#products" data-t="shop"></a></div>
+  <div class="gather" id="gather" aria-hidden="true"></div>
+</div></div>
+<section class="wrap" id="cats"><h2 data-t="cats"></h2><div class="cats" id="catList"></div></section>
+<section class="wrap" id="products"><h2 data-t="products"></h2><div class="grid" id="list"></div><p id="rate"></p></section>
+<section class="wrap" id="offers"><div class="promo"><h2 data-t="offers"></h2><p data-t="offerText"></p></div></section>
+<section class="wrap"><h2 data-t="news"></h2><form class="news" id="news"><input type="email" required aria-label="Email" placeholder="email@example.com"><button class="btn" data-t="join"></button></form><p id="msg" role="status"></p></section>
+</main>
+<footer id="contact"><div class="wrap"><p class="logo">e<b>N</b>asia</p><p data-t="slogan"></p><p data-t="soon"></p></div></footer>
+<aside id="cart" hidden aria-label="Cart"></aside>
+
+<script>
+const T={
+en:{bar:"Preview store: sample products, ordering is not open yet",cats:"Categories",products:"Featured products",offers:"Offers",contact:"Contact",title:"Everything you need, all in one place.",sub:"Fashion, home, electronics and more for Egypt and the Gulf.",shop:"Shop products",offerText:"Coupons and flash sales will appear here.",news:"Get new offers by email",join:"Subscribe",slogan:"Everything You Need, All in One Place.",soon:"Contact details and policy pages are coming soon.",add:"Add to cart",search:"Search products",cart:"Your cart",empty:"Your cart is empty. Add a product to start.",total:"Total",close:"Close",nomail:"Subscriptions are not connected yet, so your email was not saved.",none:"No products match. Try another word or category.",fx:"Approximate prices converted from EGP. Rates:",nofx:"Exchange rates are unavailable, so prices are shown in EGP."},
+ar:{bar:"متجر تجريبي: المنتجات للعرض فقط والطلب لم يبدأ بعد",cats:"الأقسام",products:"منتجات مختارة",offers:"العروض",contact:"تواصل معنا",title:"كل ما تحتاجه في مكان واحد.",sub:"أزياء ومنزل وإلكترونيات وأكثر لمصر والخليج.",shop:"تسوّق المنتجات",offerText:"ستظهر هنا الكوبونات والتخفيضات السريعة.",news:"استقبل العروض الجديدة على بريدك",join:"اشترك",slogan:"كل ما تحتاجه في مكان واحد.",soon:"بيانات التواصل وصفحات السياسات قريباً.",add:"أضف إلى السلة",search:"ابحث عن منتج",cart:"سلة التسوق",empty:"سلتك فارغة. أضف منتجاً للبدء.",total:"الإجمالي",close:"إغلاق",nomail:"الاشتراك غير مفعّل بعد، لذلك لم يُحفظ بريدك.",none:"لا توجد منتجات مطابقة. جرّب كلمة أو قسماً آخر.",fx:"أسعار تقريبية محوّلة من الجنيه المصري. مصدر الأسعار:",nofx:"أسعار الصرف غير متاحة، لذلك تظهر الأسعار بالجنيه المصري."}};
+const CATS=[["👗","Fashion","أزياء"],["👟","Shoes & accessories","أحذية وإكسسوارات"],["💄","Beauty","جمال وعناية"],["🌿","Health","صحة"],["💻","Electronics","إلكترونيات"],["📱","Mobile accessories","إكسسوارات الموبايل"],["🍳","Home & kitchen","منزل ومطبخ"],["🛋️","Furniture","أثاث وديكور"],["🏋️","Sports","رياضة"],["🍼","Baby & kids","أطفال"],["🧸","Toys","ألعاب"],["🛒","Grocery","بقالة"],["🚗","Automotive","إكسسوارات السيارات"],["🎁","Gifts","هدايا"],["📎","Office","مكتبية"]];
+/* sample data: [id, icon, category index, price in EGP, English, Arabic] */
+const P=[[1,"🍳",6,650,"Non-stick pan","مقلاة غير لاصقة"],[2,"🎧",4,900,"Wireless headphones","سماعات لاسلكية"],[3,"👜",1,780,"Everyday handbag","حقيبة يد يومية"],[4,"🔌",5,320,"Fast charger","شاحن سريع"],[5,"🚗",12,260,"Car organizer","منظم سيارة"],[6,"🧴",2,240,"Body lotion","لوشن للجسم"],[7,"🧸",10,410,"Plush bear","دبدوب"],[8,"🕯️",13,190,"Scented candle","شمعة معطرة"]];
+const C={EG:["EGP","Egypt","مصر"],SA:["SAR","Saudi Arabia","السعودية"],AE:["AED","UAE","الإمارات"],KW:["KWD","Kuwait","الكويت"],QA:["QAR","Qatar","قطر"],BH:["BHD","Bahrain","البحرين"],OM:["OMR","Oman","عُمان"]};
+const $=s=>document.querySelector(s);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let lang=load("lang","en"),country=load("country","EG"),cart=load("cart",{}),wish=load("wish",[]),cat=null,rates=null;
+const i=()=>lang==="ar"?1:0;
+function money(egp){
+  let cur=C[country]?.[0]||"EGP",v=egp;
+  if(cur!=="EGP"){if(rates?.[cur])v=egp*rates[cur];else cur="EGP"}
+  return new Intl.NumberFormat(lang==="ar"?"ar-EG":"en-US",{style:"currency",currency:cur}).format(v);
+}
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;document.documentElement.dir=i()?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("#q").placeholder=t.search;$("#lang").textContent=i()?"English":"العربية";
+  $("#country").innerHTML=Object.entries(C).map(([k,c])=>`<option value="${k}">${c[1+i()]} (${c[0]})</option>`).join("");
+  $("#country").value=country;
+  $("#catList").innerHTML=CATS.map((c,n)=>`<button data-cat="${n}" aria-pressed="${cat===n}"><i>${c[0]}</i>${c[1+i()]}</button>`).join("");
+  products();drawCart();
+  $("#rate").innerHTML=country==="EG"?"":rates?`${t.fx} <a href="https://www.exchangerate-api.com"><u>ExchangeRate-API</u></a>`:t.nofx;
+}
+function products(){
+  const q=$("#q").value.trim().toLowerCase();
+  const r=P.filter(p=>(cat===null||p[2]===cat)&&(p[4]+" "+p[5]).toLowerCase().includes(q));
+  $("#list").innerHTML=r.map(p=>`<article class="card"><button class="wish" data-wish="${p[0]}" aria-label="Wishlist" aria-pressed="${wish.includes(p[0])}">${wish.includes(p[0])?"♥":"♡"}</button><div class="pic">${p[1]}</div><div class="info"><h3>${p[4+i()]}</h3><p class="price">${money(p[3])}</p><button class="btn" data-add="${p[0]}">${T[lang].add}</button></div></article>`).join("")||`<p>${T[lang].none}</p>`;
+}
+function drawCart(){
+  const t=T[lang],items=P.filter(p=>cart[p[0]]);
+  $("#count").textContent=items.reduce((s,p)=>s+cart[p[0]],0);
+  $("#cart").innerHTML=`<div class="row"><h2>${t.cart}</h2><button data-close aria-label="${t.close}">✕</button></div>`+(items.length?items.map(p=>`<div class="row"><span>${p[4+i()]}<br>${money(p[3]*cart[p[0]])}</span><span><button data-qty="${p[0]}" data-d="-1">−</button> ${cart[p[0]]} <button data-qty="${p[0]}" data-d="1">+</button></span></div>`).join("")+`<div class="row"><b>${t.total}</b><b>${money(items.reduce((s,p)=>s+p[3]*cart[p[0]],0))}</b></div>`:`<p>${t.empty}</p>`);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.cat){cat=cat===+d.cat?null:+d.cat;render();$("#products").scrollIntoView()}
+  if(d.add){cart[d.add]=(cart[d.add]||0)+1;$("#cart").hidden=false}
+  if(d.qty){cart[d.qty]+=+d.d;if(cart[d.qty]<1)delete cart[d.qty]}
+  if(d.wish){const id=+d.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save("wish",wish);products()}
+  if("close" in d)$("#cart").hidden=true;
+  if(b.id==="cartBtn")$("#cart").hidden=!$("#cart").hidden;
+  if(b.id==="lang"){lang=i()?"en":"ar";save("lang",lang);$("#msg").textContent="";render()}
+  if(d.add||d.qty){save("cart",cart);drawCart()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#cart").hidden=true});
+$("#q").oninput=products;
+$("#country").onchange=e=>{country=e.target.value;save("country",country);render()};
+$("#news").onsubmit=e=>{e.preventDefault();$("#msg").textContent=T[lang].nomail};
+$("#gather").innerHTML=["👗","💻","🍳","👟","🎁","🚗","🧸","💄","🛋️"].map((x,n)=>`<span style="--x:${(n%3-1)*260}px;--y:${(Math.floor(n/3)-1)*220}px;--r:${(n%2?1:-1)*50}deg;animation-delay:${n*.08}s">${x}</span>`).join("");
+render();
+fetch("https://open.er-api.com/v6/latest/EGP").then(r=>r.json()).then(d=>{if(d.result==="success"){rates=d.rates;render()}}).catch(()=>{});
+</script>
+</body>
+</html>
